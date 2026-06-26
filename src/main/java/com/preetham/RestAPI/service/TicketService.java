@@ -10,7 +10,7 @@ public class TicketService implements ITicketService {
 
 	private ITicketRepo repo;
 	@Override
-	public Passenger registerPassenger(Passenger passenger) {
+	public int registerPassenger(Passenger passenger) {
 		
 		Passenger pass= repo.save(passenger);
 		int ticket= pass.getPid();
@@ -18,9 +18,14 @@ public class TicketService implements ITicketService {
 	}
 
 	@Override
-	public Ticket fetchPassenger(int id) {
+	public Ticket fetchTicket(int id) {
 		 Optional<Passenger> optional = repo.findById(id);
-		 return optional.get();
+		 Passenger pass= optional.get();
+		 Ticket ticket =new Ticket();
+		 ticket.setTicketNumber(pass.getPid());
+		 ticket.setName(pass.getName());
+		 return ticket;
+		 
 	}
 	
 

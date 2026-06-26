@@ -5,7 +5,7 @@ import com.preetham.RestAPI.model.Ticket;
 
 public interface ITicketService {
 	
-	Passenger registerPassenger(Passenger passenger);
-	Ticket fetchPassenger(int id);
+	 int registerPassenger(Passenger passenger);
+	Ticket fetchTicket(int id);
 
 }
